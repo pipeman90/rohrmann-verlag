@@ -3,371 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rohrmann Verlag – Aus Liebe zu Heimat und Brauchtum</title>
-<meta name="description" content="Gute-Nacht-Geschichten, Malbücher und Tassen aus dem Sauerland, dazu Rätsel und ein Malbuch für Erwachsene. Erhältlich bei Amazon und im Etsy-Shop.">
-<meta name="theme-color" content="#393c1c">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23393c1c'/%3E%3Cpath d='M4 46 C14 38 20 30 28 33 S40 44 48 34 S58 26 60 28' fill='none' stroke='%23d9bb72' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Rohrmann Verlag – Bücher aus dem Sauerland</title>
+<meta name="description" content="Gute-Nacht-Geschichten, Malbücher, Rätsel und Geschenke aus dem Sauerland. Erhältlich bei Amazon und im Etsy-Shop RohrmannVerlag.">
+<meta name="theme-color" content="#ffffff">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2324553f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='%23fff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="bilder/waldweihnacht.webp">
 <style>
 :root{
-  color-scheme: dark;
-  --oliv:#393c1c; --oliv-tief:#2c2f14; --creme:#f4efe2; --creme-2:#cfc9b2; --gold:#d9bb72;
-  --nacht:#1f2b44; --hagebutte:#7c2e22;
-  --schrift:Charter,"Bitstream Charter",Literata,"Sitka Text",Cambria,Georgia,serif;
-  --f-1:.8125rem; --f0:1rem; --f1:1.25rem; --f2:1.625rem; --f3:2.5rem; --f4:4rem;
-  --rand:1.25rem;
+  --bg:#ffffff; --paper:#f4f2ed; --line:#e3dfd6;
+  --ink:#1d2230; --muted:#575d6b;
+  --green:#24553f; --green-d:#1a4030;
+  --night:#1b2a4a; --night-ink:#f3f1ea; --night-muted:#c5cbe0;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Avenir Next","Segoe UI",Roboto,system-ui,-apple-system,sans-serif;
+  --wrap:1120px; --gut:20px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--oliv);color:var(--creme);font:400 var(--f0)/1.6 var(--schrift)}
-h1,h2,h3,p,ul,ol,dl,dd{margin:0}
-ul,ol{padding:0;list-style:none}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--serif)}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.satz{max-width:68rem;margin:0 auto;padding:0 var(--rand)}
-.zahl{font-variant-numeric:lining-nums tabular-nums}
-.skip{position:absolute;left:-999px}
-.skip:focus{left:var(--rand);top:var(--rand);background:var(--creme);color:var(--oliv);padding:.75rem 1rem;z-index:5}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:9}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.advent :focus-visible{outline-color:var(--night-ink)}
 
-.kopf{padding-top:2rem}
-.verlag{font-size:var(--f0);color:var(--creme-2)}
-.claim{margin-top:1.5rem;font-size:2.75rem;line-height:1.05;font-weight:400;font-style:italic;letter-spacing:-.01em;max-width:11ch}
-.huegel{display:block;width:100%;height:56px;margin-top:1.25rem}
-.huegel path{fill:none;stroke:var(--gold);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.wer{margin-top:1rem;max-width:34rem;color:var(--creme-2)}
-.sprung{display:flex;flex-wrap:wrap;gap:0 1.5rem;margin-top:.75rem}
-.recht{display:flex;gap:0 1.25rem}
-.recht a{display:inline-flex;align-items:center;min-height:48px;font-size:var(--f-1);color:var(--creme-2);text-underline-offset:.3em}
-.sprung a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:.3em;text-decoration-thickness:1px;font-size:var(--f1)}
+/* Kopf */
+.kopf{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0 16px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marke b{display:block;font:600 21px/1.1 var(--serif);letter-spacing:.005em}
+.marke span{display:block;font:500 14px/1.3 var(--sans);color:var(--muted);margin-top:2px}
+.kopf nav{display:none;font:500 15px var(--sans)}
+.kopf nav a{text-decoration:none;margin-left:26px;color:var(--muted)}
+.kopf nav a:hover{color:var(--ink)}
 
-.haupt{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.25rem 1.25rem;margin-top:1.5rem;padding:1.25rem;background:var(--oliv-tief);border-radius:8px;align-items:start}
-.haupt .umschlag{grid-row:1 / span 2}
-.haupt .anlass{font-size:var(--f-1);color:var(--gold);letter-spacing:.04em}
-.haupt h2{font-size:var(--f1);line-height:1.25;font-weight:700;margin-top:.15rem}
-.haupt p{margin-top:.4rem;color:var(--creme-2);font-size:.9375rem}
-.haupt .kaufen{grid-column:1 / -1;margin-top:.75rem}
-@media (min-width:48rem){.haupt{grid-template-columns:9rem minmax(0,1fr);max-width:40rem}.haupt .kaufen{grid-column:2;margin-top:.5rem}.haupt .umschlag{grid-row:1 / span 3}}
+/* Advent */
+.advent{background:var(--night);color:var(--night-ink)}
+.advent .wrap{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:18px;padding-top:22px;padding-bottom:26px}
+.advent .unten{grid-column:1/-1}
+.advent figure{margin:0}
+.advent figure img{border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -8px rgba(0,0,0,.55)}
+.advent .zeit{font:600 14px/1.3 var(--sans);color:#e9c46a;margin:0 0 6px}
+.advent h1{font:600 22px/1.18 var(--serif);margin:0 0 8px;letter-spacing:-.005em}
+.advent p.inhalt{margin:0;font-size:16px;line-height:1.45;color:#dfe3ef;max-width:34em}
+.advent .kauf{background:#f3f1ea;color:var(--night);border-color:#f3f1ea}
+.advent .kauf:hover{background:#fff}
+.advent .notiz{color:var(--night-muted);text-align:center}
 
-.fristen{background:var(--oliv-tief);margin-top:2rem;padding:2rem 0 2.25rem}
-.fristen h2{font-size:var(--f2);font-weight:400;line-height:1.2}
-.lineal{display:grid;grid-template-columns:repeat(24,1fr);margin-top:2rem;border-bottom:1px solid var(--creme-2);height:2.5rem;align-items:end}
-.lineal li{position:relative;height:.5rem;border-left:1px solid rgba(207,201,178,.6)}
-.lineal li.frist{height:2.5rem;border-left:3px solid var(--gold)}
-.lineal li span{position:absolute;left:.3rem;top:-.2rem;font-size:var(--f-1);color:var(--creme-2);white-space:nowrap}
-.lineal li.frist span{color:var(--gold)}
-.lineal li:first-child span{top:-1.6rem;left:-.1rem}
-.lineal li:last-child span{left:auto;right:calc(100% + .35rem)}
-.termine{display:grid;grid-template-columns:auto 1fr;gap:.75rem 1.25rem;margin-top:1.5rem;align-items:baseline}
-.termine dt{color:var(--gold);font-size:var(--f1);white-space:nowrap}
-.termine dd{max-width:30rem}
-.vorbehalt{margin-top:1.25rem;font-size:var(--f-1);color:var(--creme-2);max-width:40rem}
+/* Sprungleiste */
+.sprung{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.sprung .wrap{display:flex;justify-content:space-between;overflow-x:auto;scrollbar-width:none;padding:6px 10px}
+.sprung .wrap::-webkit-scrollbar{display:none}
+.sprung a{flex:none;display:inline-flex;align-items:center;min-height:48px;font:600 15px/1 var(--sans);text-decoration:none;padding:0 10px;border-radius:999px;color:var(--ink)}
+.sprung a:hover{background:var(--paper)}
 
-.bereich{padding-top:3.5rem}
-.bereich>h2{font-size:var(--f3);line-height:1.1;font-weight:400}
-.bereich>p{margin-top:.5rem;color:var(--creme-2);max-width:36rem}
-.regal{display:grid;gap:2.75rem;margin-top:2rem}
-@media (min-width:48rem){.regal{grid-template-columns:1fr 1fr;gap:3rem 3.5rem}}
+/* Fristen */
+.fristen{padding-top:26px;padding-bottom:6px}
+.fristen h2{font:600 14px/1.3 var(--sans);margin:0 0 10px;color:var(--muted)}
+.fristen ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:17px/1.4 var(--sans)}
+.fristen li{display:flex;gap:12px;align-items:baseline}
+.fristen strong{flex:none;width:6.8em;font-weight:700;font-variant-numeric:tabular-nums}
 
-.buch{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.5rem 1.25rem;align-items:start}
-.umschlag{display:block;width:100%;height:auto;border-radius:2px 3px 3px 2px;box-shadow:0 6px 14px rgba(20,22,8,.45);background:var(--oliv-tief)}
-.buch .text{grid-column:2;grid-row:1}
-.buch h3{font-size:var(--f1);line-height:1.25;font-weight:700}
-.buch .reihe{font-size:var(--f-1);color:var(--creme-2);margin-bottom:.15rem}
-.buch .text p{margin-top:.4rem;color:var(--creme-2);font-size:.9375rem}
-.buch .text .reihe{margin-top:0}
-.kaufen{grid-column:1 / -1;display:grid;gap:.5rem;margin-top:.75rem}
-@media (min-width:48rem){.buch .umschlag{grid-column:1;grid-row:1 / span 2}.kaufen{grid-column:2;grid-row:2;margin-top:.25rem}}
-.kauf{display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:50px;padding:.5rem 1rem;border-radius:6px;background:var(--creme);color:var(--oliv);text-decoration:none;font-size:var(--f0);font-weight:700}
-.kauf:hover{background:#fffaf0}
-.kauf .p{font-variant-numeric:lining-nums tabular-nums}
-.kauf.zwei{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 1.5px var(--creme-2)}
-.kauf.zwei:hover{box-shadow:inset 0 0 0 1.5px var(--creme)}
-.kaufen small{font-size:var(--f-1);color:var(--creme-2)}
+/* Abschnitte */
+.teil{padding:48px 0 8px}
+.teil{scroll-margin-top:60px}
+.teil>.wrap>header{margin-bottom:22px;max-width:40em}
+.teil h2{font:600 26px/1.15 var(--serif);margin:0 0 6px;letter-spacing:-.005em}
+.teil header p{margin:0;color:var(--muted)}
 
-.tafel{margin-top:2.25rem;max-width:40rem}
-.tafel h3{font-size:var(--f1);font-weight:400;font-style:italic;color:var(--creme-2)}
-.tafel ul{margin-top:.25rem}
-.tafel a{display:flex;align-items:flex-start;gap:.5rem;min-height:48px;padding:.65rem 0;text-decoration:none}
-.tafel a:hover .n{text-decoration:underline;text-underline-offset:.25em}
-.tafel .n small{display:block;font-size:var(--f-1);color:var(--creme-2)}
-.tafel .l{flex:1 1 1.5rem;min-width:1.5rem;height:1.1rem;border-bottom:2px dotted rgba(207,201,178,.5)}
-.tafel .p{color:var(--gold);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.buecher{display:grid;gap:40px}
+.buch{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.buch>div:last-child{display:flex;flex-direction:column}
+.buch>div:last-child>.kauf:first-of-type{margin-top:auto}
+.buch .bild{display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px}
+.buch .bild img{max-height:340px;max-width:86%;width:auto;border-radius:2px;box-shadow:0 1px 2px rgba(29,34,48,.25),0 14px 28px -10px rgba(29,34,48,.45)}
+.buch .alter{font:600 14px/1.3 var(--sans);color:var(--green);margin:0 0 4px}
+.buch h3{font:600 21px/1.2 var(--serif);margin:0 0 6px}
+.buch p.inhalt{margin:0 0 16px;color:#353b49}
 
-.stand{margin-top:3.5rem;font-size:var(--f-1);color:var(--creme-2)}
-.stand span{display:block;max-width:40rem}
+/* Knöpfe */
+.kauf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:12px 18px;border-radius:10px;background:var(--green);border:2px solid var(--green);color:#fff;text-decoration:none;font:600 17px/1.2 var(--sans)}
+.kauf:hover{background:var(--green-d);border-color:var(--green-d)}
+.kauf .preis{font-variant-numeric:tabular-nums;white-space:nowrap}
+.kauf.zwei{background:transparent;color:var(--green);margin-top:10px}
+.kauf.zwei:hover{background:var(--paper)}
+.notiz{font:14px/1.4 var(--sans);color:var(--muted);margin:8px 0 0}
 
-footer{margin-top:3rem;background:var(--creme);color:var(--oliv-tief);padding:2.5rem 0 3rem;font-size:.9375rem}
-footer .satz{display:grid;gap:2.5rem}
-@media (min-width:48rem){footer .satz{grid-template-columns:1fr 2fr}}
-footer h2{font-size:var(--f2);font-weight:400;line-height:1.2;margin-bottom:.75rem}
-footer h3{font-size:var(--f0);margin:1.1rem 0 .2rem}
-footer p+p{margin-top:.6rem}
-footer :focus-visible{outline-color:var(--oliv)}
-#kontakt{margin-top:1rem;display:grid;gap:.5rem;max-width:26rem}
-#kontakt label{font-weight:700;font-size:var(--f-1)}
-#kontakt input,#kontakt textarea{width:100%;min-height:48px;padding:.6rem .75rem;font:inherit;color:var(--oliv-tief);background:#fffaf0;border:1.5px solid var(--oliv);border-radius:6px}
-#kontakt textarea{min-height:7rem}
-#kontakt button{min-height:48px;padding:.5rem 1rem;font:inherit;font-weight:700;color:var(--creme);background:var(--oliv);border:0;border-radius:6px;cursor:pointer}
-#kontakt small{font-size:var(--f-1)}
-#datenschutz p{max-width:38rem}
+/* Listen (Etsy) */
+.liste{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.liste a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;font:17px/1.3 var(--serif)}
+.liste a:hover{background:var(--paper)}
+.liste .preis{font:600 14px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.liste small{display:block;font:14px/1.3 var(--sans);color:var(--muted);margin-top:2px}
+.gruppe{margin-top:32px}
+.gruppe h3{font:600 21px/1.2 var(--serif);margin:0 0 4px}
+.gruppe>p{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted)}
+.hoeren{margin-top:0;padding:40px 0 0}
 
-@media (min-width:48rem){
-  :root{--rand:2.5rem}
-  .kopf{padding-top:3rem}
-  .claim{font-size:var(--f4);max-width:none}
-  .huegel{height:80px}
-  .bereich{padding-top:5rem}
-  .buch{grid-template-columns:10rem minmax(0,1fr)}
+/* Fuß */
+.fuss{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
+.fuss .wrap{display:grid;gap:14px}
+.fuss nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.fuss nav a{display:inline-flex;align-items:center;min-height:48px;color:var(--ink)}
+.fuss p{margin:0}
+
+@media (min-width:760px){
+  :root{--gut:32px}
+  .kopf{padding:26px 0 22px}
+  .kopf nav{display:none}
+  .advent .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto 1fr;align-items:start;gap:0 56px;padding-top:56px;padding-bottom:64px}
+  .advent figure{grid-row:1/4;width:100%;max-width:340px;justify-self:end;align-self:center}
+  .advent .text{grid-column:2;grid-row:2;max-width:30em}
+  .advent .unten{grid-column:2;grid-row:3;padding-top:24px;max-width:380px}
+  .advent .zeit{margin-bottom:10px}
+  .advent h1{font-size:48px;margin-bottom:12px}
+  .advent p.inhalt{font-size:18px}
+  .advent .notiz{text-align:left}
+  .fristen ul{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px}
+  .fristen li{display:block}.fristen strong{display:block;width:auto}
+  .teil{padding-top:64px}
+  .teil h2{font-size:33px}
+  .buecher{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
+  .buch{align-content:start}
+  .buch .bild{aspect-ratio:1/1;padding-bottom:12px}
+  .buch .bild img{max-height:100%}
+  .hoeren .liste{max-width:640px}
+  .buch h3{font-size:21px}
+  .listen{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .sprung .wrap{justify-content:center;gap:12px}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
-<header class="kopf satz">
-  <p class="verlag">Rohrmann Verlag</p>
-  <h1 class="claim">Aus Liebe zu Heimat und Brauchtum</h1>
-  <section class="haupt" aria-labelledby="h-haupt">
-    <img class="umschlag" src="bilder/waldweihnacht.webp" width="600" height="960" alt="Umschlag Fino, Milla und die Waldweihnacht: Reh vor einem verschneiten Dorf im Tal bei Nacht" fetchpriority="high" decoding="async">
-    <div class="text">
-      <p class="anlass">Für den Advent</p>
-      <h2 id="h-haupt">Fino, Milla und die Waldweihnacht</h2>
-      <p>24 Adventsgeschichten zum Vorlesen ab 3, eine für jeden Abend vom 1. bis 24. Dezember.</p>
-    </div>
-    <div class="kaufen">
-      <a class="kauf" href="https://www.amazon.de/dp/B0HQFHNMHD" rel="noopener" target="_blank" aria-label="Fino, Milla und die Waldweihnacht, E-Book bei Amazon, 4,99 €, öffnet in neuem Tab"><span>E-Book bei Amazon</span><span class="p">4,99 €</span></a>
-      <small>Sofort lesbar, auch am 24. Dezember noch. In Kindle Unlimited enthalten.</small>
-    </div>
-  </section>
-  <svg class="huegel" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 54 L38 46 C52 42 60 30 74 27 C86 25 96 34 112 38 L150 44 C170 40 190 22 214 16 C228 13 240 20 256 30 L286 42 C300 38 312 33 330 34 C352 36 368 44 392 46 L430 40 C452 30 470 12 492 9 C510 7 524 18 540 28 L568 40 C584 36 596 26 616 25 C636 24 650 36 672 42 L708 48 C726 44 742 34 762 33 C780 33 792 40 800 42"/></svg>
-  <p class="wer">Gute-Nacht-Geschichten, Malbücher und Tassen aus dem Sauerland, dazu Rätsel und ein Malbuch für Erwachsene. Bestellt wird bei Amazon und im Etsy-Shop.</p>
-  <nav aria-label="Bereiche"><ul class="sprung">
-    <li><a href="#gute-nacht">Gute Nacht</a></li>
-    <li><a href="#malbuecher">Malbücher</a></li>
-    <li><a href="#raetsel">Rätsel</a></li>
-    <li><a href="#geschenke">Geschenke</a></li>
-  </ul>
-  <ul class="recht">
-    <li><a href="#impressum">Impressum</a></li>
-    <li><a href="#datenschutz">Datenschutz</a></li>
-  </ul></nav>
-</header>
+<div class="wrap">
+  <header class="kopf">
+    <a class="marke" href="./" aria-label="Rohrmann Verlag, Startseite">
+      <span><b>Rohrmann Verlag</b><span>Bücher aus dem Sauerland</span></span>
+    </a>
+    <nav aria-label="Bereiche"><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></nav>
+  </header>
+</div>
 
 <main id="inhalt">
-
-  <section class="fristen" aria-labelledby="h-fristen">
-    <div class="satz">
-      <h2 id="h-fristen">Was bis Weihnachten noch ankommt</h2>
-      <ol class="lineal zahl" aria-hidden="true">
-        <li><span>1. Dez.</span></li><li></li><li></li><li></li><li></li><li></li>
-        <li class="frist"><span>7.</span></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-        <li class="frist"><span>15.</span></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-        <li class="frist"><span>24.</span></li>
-      </ol>
-      <dl class="termine">
-        <dt class="zahl">7. Dezember</dt><dd>letzter Tag für Tassen aus dem Etsy-Shop</dd>
-        <dt class="zahl">15. Dezember</dt><dd>unsere Schätzung für Taschenbücher bei Amazon, nicht vom Händler zugesagt</dd>
-        <dt class="zahl">24. Dezember</dt><dd>E-Books und Hörgeschichten kommen sofort als Download</dd>
-      </dl>
-      <p class="vorbehalt">Die Tassen-Frist nennt der Etsy-Shop. Für Taschenbücher zeigte Amazon am 27. November 4 bis 6 Tage Lieferzeit; der 15. Dezember rechnet Puffer für die Vorweihnachtszeit dazu. Verbindlich ist die Lieferzeit, die Amazon oder Etsy beim Bestellen anzeigt.</p>
+<section class="advent" aria-labelledby="h-advent">
+  <div class="wrap">
+    <figure><img src="bilder/waldweihnacht.webp" width="600" height="960" alt="Umschlag Fino, Milla und die Waldweihnacht: Reh vor einem verschneiten Dorf im Tal bei Nacht" fetchpriority="high" decoding="async"></figure>
+    <div class="text">
+      <p class="zeit">Für den Advent</p>
+      <h1 id="h-advent">Fino, Milla und die Waldweihnacht</h1>
+      <p class="inhalt">24 Adventsgeschichten zum Vorlesen ab 3. Jeden Abend eine, bis Heiligabend.</p>
     </div>
-  </section>
+    <div class="unten">
+      <a class="kauf" href="https://www.amazon.de/dp/B0HQFHNMHD" target="_blank" rel="noopener"><span>E-Book bei Amazon</span><span class="preis">4,99 €</span></a>
+      <p class="notiz">Sofort lesbar. In Kindle Unlimited enthalten.</p>
+    </div>
+  </div>
+</section>
 
-  <section class="bereich satz" id="gute-nacht" aria-labelledby="h-gn">
-    <h2 id="h-gn">Gute Nacht</h2>
-    <p>Geschichten zum Vorlesen und Einschlafen, für Kinder ab 3 Jahren.</p>
-    <div class="regal">
+<nav class="sprung" aria-label="Bereiche">
+  <div class="wrap"><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></div>
+</nav>
 
+<div class="wrap fristen">
+  <h2>Bis Weihnachten bestellen</h2>
+  <ul>
+    <li><strong>bis 7.12.</strong> Tassen (Etsy)</li>
+    <li><strong>bis ca. 15.12.</strong> Taschenbücher (Amazon)</li>
+    <li><strong>bis 24.12.</strong> E-Books und Downloads</li>
+  </ul>
+</div>
+
+<section class="teil" id="vorlesen" aria-labelledby="h-vorlesen">
+  <div class="wrap">
+    <header><h2 id="h-vorlesen">Zum Vorlesen</h2><p>Gute-Nacht-Geschichten für Kinder ab 3 Jahren.</p></header>
+    <div class="buecher">
       <article class="buch">
-        <img class="umschlag" src="bilder/gute-nacht-im-sauerland.webp" width="600" height="906" alt="Umschlag Gute Nacht im Sauerland: zwei Kinder zwischen Blumen" loading="lazy" decoding="async">
-        <div class="text">
+        <div class="bild"><img src="bilder/gute-nacht-im-sauerland.webp" width="600" height="906" alt="Umschlag Gute Nacht im Sauerland: zwei Kinder zwischen Blumen" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">3 bis 7 Jahre</p>
           <h3>Gute Nacht im Sauerland</h3>
-          <p>In zwölf Gutenachtgeschichten entdecken zwei Kinder ihre Heimat rund um Meinerzhagen, vom Feuersalamander bis zum Rotmilan. Die Geschichten folgen dem Jahr, vom April am Listersee bis in den Winter. Hinten stehen alle zwölf Merksätze, dazu eine Malseite. Zum Vorlesen ab 3 Jahren.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HRVX33CR" rel="noopener" target="_blank" aria-label="Gute Nacht im Sauerland, Taschenbuch bei Amazon, 14,99 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">14,99 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
+          <p class="inhalt">Zwölf Gutenachtgeschichten rund um Meinerzhagen, vom Feuersalamander bis zum Rotmilan. Sie folgen dem Jahr, vom April am Listersee bis in den Winter.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HRVX33CR" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">14,99 €</span></a>
         </div>
       </article>
-
       <article class="buch">
-        <img class="umschlag" src="bilder/waldtiere.webp" width="600" height="906" alt="Umschlag Fino, Milla und die Waldtiere: junger Fuchs und Haselmaus unter dem Vollmond" loading="lazy" decoding="async">
-        <div class="text">
+        <div class="bild"><img src="bilder/waldtiere.webp" width="600" height="906" alt="Umschlag Fino, Milla und die Waldtiere: junger Fuchs und Haselmaus unter dem Vollmond" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">3 bis 6 Jahre</p>
           <h3>Fino, Milla und die Waldtiere</h3>
-          <p>24 Gute-Nacht-Geschichten zum Vorlesen ab 3. Taschenbuch mit 106 Seiten.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HQY8M2X4" rel="noopener" target="_blank" aria-label="Fino, Milla und die Waldtiere, Taschenbuch bei Amazon, 11,99 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">11,99 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
-          <a class="kauf zwei" href="https://www.amazon.de/dp/B0HQGC2GDZ" rel="noopener" target="_blank" aria-label="Fino, Milla und die Waldtiere, E-Book bei Amazon, 4,99 €, öffnet in neuem Tab"><span>E-Book bei Amazon</span><span class="p">4,99 €</span></a>
-          <small>E-Book in Kindle Unlimited enthalten.</small>
+          <p class="inhalt">24 Gute-Nacht-Geschichten zum Vorlesen.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HQY8M2X4" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">11,99 €</span></a>
+          <a class="kauf zwei" href="https://www.amazon.de/dp/B0HQGC2GDZ" target="_blank" rel="noopener"><span>E-Book bei Amazon</span><span class="preis">4,99 €</span></a>
         </div>
       </article>
-
     </div>
-
-    <div class="tafel">
-      <h3>Zum Hören, als MP3 im Etsy-Shop</h3>
-      <ul>
-        <li><a href="https://www.etsy.com/de/listing/4607585834" rel="noopener" target="_blank" aria-label="Hörbuch zum Einschlafen im Etsy-Shop, 8,98 €, öffnet in neuem Tab"><span class="n">Hörbuch zum Einschlafen<small>4 Gutenachtgeschichten für 3 bis 7 Jahre</small></span><span class="l"></span><span class="p">8,98 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607557777" rel="noopener" target="_blank" aria-label="Ole, Stina und Emil, die Hasen im Etsy-Shop, 2,99 €, öffnet in neuem Tab"><span class="n">Ole, Stina und Emil, die Hasen</span><span class="l"></span><span class="p">2,99 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4606555092" rel="noopener" target="_blank" aria-label="Pip und Lina an der Volmequelle im Etsy-Shop, 2,99 €, öffnet in neuem Tab"><span class="n">Pip und Lina an der Volmequelle</span><span class="l"></span><span class="p">2,99 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4606534657" rel="noopener" target="_blank" aria-label="Bela und die Farben des Abends im Etsy-Shop, 2,99 €, öffnet in neuem Tab"><span class="n">Bela und die Farben des Abends</span><span class="l"></span><span class="p">2,99 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4606533793" rel="noopener" target="_blank" aria-label="Fino und Milla im Etsy-Shop, 2,99 €, öffnet in neuem Tab"><span class="n">Fino und Milla</span><span class="l"></span><span class="p">2,99 €</span></a></li>
-      </ul>
+    <div class="hoeren">
+      <div class="gruppe" style="margin-top:0">
+        <h3>Zum Hören</h3>
+        <p>Gutenachtgeschichten als MP3, sofort zum Herunterladen im Etsy-Shop.</p>
+        <ul class="liste">
+          <li><a href="https://www.etsy.com/de/listing/4607585834" target="_blank" rel="noopener"><span>Hörbuch zum Einschlafen<small>4 Geschichten für 3 bis 7 Jahre</small></span><span class="preis">8,98 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4606533793" target="_blank" rel="noopener"><span>Fino und Milla</span><span class="preis">2,99 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4606555092" target="_blank" rel="noopener"><span>Pip und Lina an der Volmequelle</span><span class="preis">2,99 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607557777" target="_blank" rel="noopener"><span>Ole, Stina und Emil, die Hasen</span><span class="preis">2,99 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4606534657" target="_blank" rel="noopener"><span>Bela und die Farben des Abends</span><span class="preis">2,99 €</span></a></li>
+        </ul>
+      </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="bereich satz" id="malbuecher" aria-labelledby="h-mal">
-    <h2 id="h-mal">Malbücher</h2>
-    <p>Zwei für Kinder, eines für ruhige Abende.</p>
-    <div class="regal">
-
+<section class="teil" id="ausmalen" aria-labelledby="h-ausmalen">
+  <div class="wrap">
+    <header><h2 id="h-ausmalen">Zum Ausmalen</h2><p>Für Kinder und für ruhige Abende.</p></header>
+    <div class="buecher">
       <article class="buch">
-        <img class="umschlag" src="bilder/malbuch-fino.webp" width="600" height="608" alt="Umschlag Mein Sauerland-Malbuch: Fuchs Fino auf einem Hügel in der Abendsonne" loading="lazy" decoding="async">
-        <div class="text">
+        <div class="bild"><img src="bilder/malbuch-fino.webp" width="600" height="608" alt="Umschlag Mein Sauerland-Malbuch: Fuchs Fino auf einem Hügel in der Abendsonne" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">3 bis 6 Jahre</p>
           <h3>Mein Sauerland-Malbuch</h3>
-          <p>Mit Fino und seinen Freunden aus dem Schlummerwald. Für 3 bis 6 Jahre, 84 Seiten.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HQFL7HMV" rel="noopener" target="_blank" aria-label="Mein Sauerland-Malbuch, Taschenbuch bei Amazon, 10,69 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">10,69 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
+          <p class="inhalt">Ausmalen mit Fino und seinen Freunden aus dem Schlummerwald. 84 Seiten.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HQFL7HMV" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">10,69 €</span></a>
         </div>
       </article>
-
       <article class="buch">
-        <img class="umschlag" src="bilder/malbuch-landmaschinen.webp" width="600" height="608" alt="Umschlag Mein Sauerland-Malbuch Landmaschinen: roter Trecker mit Strohballen vor Sauerländer Bergen" loading="lazy" decoding="async">
-        <div class="text">
+        <div class="bild"><img src="bilder/malbuch-landmaschinen.webp" width="600" height="608" alt="Umschlag Mein Sauerland-Malbuch Landmaschinen: roter Trecker mit Strohballen vor Sauerländer Bergen" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">5 bis 9 Jahre</p>
           <h3>Mein Sauerland-Malbuch: Landmaschinen</h3>
-          <p>Trecker, Anhänger und Anbaugeräte zum Ausmalen. Für 5 bis 9 Jahre, 84 Seiten.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HQF2BKJ3" rel="noopener" target="_blank" aria-label="Mein Sauerland-Malbuch: Landmaschinen, Taschenbuch bei Amazon, 10,69 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">10,69 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
+          <p class="inhalt">Trecker, Anhänger und Anbaugeräte zum Ausmalen. 84 Seiten.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HQF2BKJ3" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">10,69 €</span></a>
         </div>
       </article>
-
       <article class="buch">
-        <img class="umschlag" src="bilder/dachs-anton.webp" width="600" height="782" alt="Umschlag Ein Jahr mit Dachs Anton: Dachs mit gestreiftem Schal und Teetasse im Sessel" loading="lazy" decoding="async">
-        <div class="text">
-          <p class="reihe">Edition Lesetakt</p>
+        <div class="bild"><img src="bilder/dachs-anton.webp" width="600" height="782" alt="Umschlag Ein Jahr mit Dachs Anton: Dachs mit gestreiftem Schal und Teetasse im Sessel" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">Für Erwachsene</p>
           <h3>Ein Jahr mit Dachs Anton</h3>
-          <p>Malbuch für Erwachsene mit 50 gemütlichen Motiven durch die Jahreszeiten, jedes auf einer eigenen Seite. Großformat, 102 Seiten.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HSTPPL3Z" rel="noopener" target="_blank" aria-label="Ein Jahr mit Dachs Anton, Taschenbuch bei Amazon, 8,99 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">8,99 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
+          <p class="inhalt">50 gemütliche Motive durch die Jahreszeiten, jedes auf einer eigenen Seite. Großformat.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HSTPPL3Z" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">8,99 €</span></a>
         </div>
       </article>
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="bereich satz" id="raetsel" aria-labelledby="h-rae">
-    <h2 id="h-rae">Rätsel</h2>
-    <p>Zum Mitraten, allein am Abend oder zu zweit.</p>
-    <div class="regal">
-
+<section class="teil" id="raetseln" aria-labelledby="h-raetseln">
+  <div class="wrap">
+    <header><h2 id="h-raetseln">Zum Rätseln</h2><p>Rätselbücher für Erwachsene.</p></header>
+    <div class="buecher">
       <article class="buch">
-        <img class="umschlag" src="bilder/mondphasenuhr.webp" width="600" height="782" alt="Umschlag Die Mondphasenuhr: alte Standuhr mit Mondscheibe, Lupe und Schlüssel" loading="lazy" decoding="async">
-        <div class="text">
-          <p class="reihe">Edition Lesetakt</p>
+        <div class="bild"><img src="bilder/mondphasenuhr.webp" width="600" height="782" alt="Umschlag Die Mondphasenuhr: alte Standuhr mit Mondscheibe, Lupe und Schlüssel" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">Rätselkrimi</p>
           <h3>Die Mondphasenuhr</h3>
-          <p>Ein Rätselkrimi in 30 Abenden: jeden Abend ein Stück Geschichte und ein Logik-, Zahlen- oder Worträtsel. Für Erwachsene, Großformat, 90 Seiten.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HSLTH78L" rel="noopener" target="_blank" aria-label="Die Mondphasenuhr, Taschenbuch bei Amazon, 11,99 €, öffnet in neuem Tab"><span>Taschenbuch bei Amazon</span><span class="p">11,99 €</span></a>
-          <small>Lieferung vor Weihnachten: bestellen bis ca. 15. Dezember (unsere Schätzung).</small>
+          <p class="inhalt">30 Abende, jeden Abend ein Stück Geschichte und ein Logik-, Zahlen- oder Worträtsel. Großformat, 90 Seiten.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HSLTH78L" target="_blank" rel="noopener"><span>Taschenbuch bei Amazon</span><span class="preis">11,99 €</span></a>
         </div>
       </article>
-
       <article class="buch">
-        <img class="umschlag" src="bilder/raetselspass.webp" width="600" height="960" alt="Umschlag Rätselspaß im Sauerland: Titel in großer Schrift auf dunkelgrünem Grund" loading="lazy" decoding="async">
-        <div class="text">
+        <div class="bild"><img src="bilder/raetselspass.webp" width="600" height="960" alt="Umschlag Rätselspaß im Sauerland: Titel in großer Schrift auf dunkelgrünem Grund" loading="lazy" decoding="async"></div>
+        <div>
+          <p class="alter">Große Schrift</p>
           <h3>Rätselspaß im Sauerland</h3>
-          <p>72 Rätsel zu Orten, Flüssen, Wäldern, Talsperren und Tieren im Sauerland, in großer Schrift.</p>
-        </div>
-        <div class="kaufen">
-          <a class="kauf" href="https://www.amazon.de/dp/B0HSNW93PJ" rel="noopener" target="_blank" aria-label="Rätselspaß im Sauerland, E-Book bei Amazon, 6,99 €, öffnet in neuem Tab"><span>E-Book bei Amazon</span><span class="p">6,99 €</span></a>
-          <small>Sofort lesbar, in Kindle Unlimited enthalten.</small>
+          <p class="inhalt">72 Rätsel zu Orten, Flüssen, Wäldern, Talsperren und Tieren im Sauerland.</p>
+          <a class="kauf" href="https://www.amazon.de/dp/B0HSNW93PJ" target="_blank" rel="noopener"><span>E-Book bei Amazon</span><span class="preis">6,99 €</span></a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
 
+<section class="teil" id="geschenke" aria-labelledby="h-geschenke">
+  <div class="wrap">
+    <header><h2 id="h-geschenke">Geschenke</h2><p>Tassen, Poster und ein Spiel aus dem Etsy-Shop.</p></header>
+    <div class="listen">
+      <div class="gruppe" style="margin-top:0">
+        <h3>Tassen</h3>
+        <p>Für Weihnachten bis 7. Dezember bestellen.</p>
+        <ul class="liste">
+          <li><a href="https://www.etsy.com/de/listing/4616386595" target="_blank" rel="noopener"><span>Heimattasse mit Namen<small>Dorf vorne, Name hinten</small></span><span class="preis">17,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4611938258" target="_blank" rel="noopener"><span>Kleiner Listertaler<small>mit Namen, zur Geburt</small></span><span class="preis">15,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607627201" target="_blank" rel="noopener"><span>Siuerlänner<small>Sauerländer Platt</small></span><span class="preis">15,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607627111" target="_blank" rel="noopener"><span>Mehr Berge als Ampeln<small>für Wanderer</small></span><span class="preis">15,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607647404" target="_blank" rel="noopener"><span>Hurra, Weihnachten<small>das Schützenfest kommt näher</small></span><span class="preis">15,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607626569" target="_blank" rel="noopener"><span>Schützenfest ist trotzdem schöner</span><span class="preis">15,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607626693" target="_blank" rel="noopener"><span>Wunschzettel: einen Vogel aus Holz</span><span class="preis">15,90 €</span></a></li>
+        </ul>
+      </div>
+      <div class="gruppe">
+        <h3>Poster und Spiel</h3>
+        <p>Das Bingo kommt sofort als PDF.</p>
+        <ul class="liste">
+          <li><a href="https://www.etsy.com/de/listing/4607641576" target="_blank" rel="noopener"><span>Unser Baum kommt von hier</span><span class="preis">24,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607642500" target="_blank" rel="noopener"><span>Listertalsperre mit Steckbrief</span><span class="preis">24,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4607641640" target="_blank" rel="noopener"><span>Christdag, auf Platt</span><span class="preis">24,90 €</span></a></li>
+          <li><a href="https://www.etsy.com/de/listing/4612761554" target="_blank" rel="noopener"><span>Wald-Bingo zum Ausdrucken<small>vier Jahreszeiten</small></span><span class="preis">4,90 €</span></a></li>
+        </ul>
+      </div>
     </div>
-  </section>
-
-  <section class="bereich satz" id="geschenke" aria-labelledby="h-ges">
-    <h2 id="h-ges">Geschenke</h2>
-    <p>Tassen und Poster, die meisten mit Sauerland-Motiven, und ein Spiel zum Ausdrucken. Alles im Etsy-Shop RohrmannVerlag.</p>
-    <div class="tafel">
-      <h3>Tassen, für Weihnachten bis 7. Dezember bestellen</h3>
-      <ul>
-        <li><a href="https://www.etsy.com/de/listing/4616386595" rel="noopener" target="_blank" aria-label="Heimattasse im Etsy-Shop, 17,90 €, öffnet in neuem Tab"><span class="n">Heimattasse</span><span class="l"></span><span class="p">17,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4611938258" rel="noopener" target="_blank" aria-label="Kleiner Listertaler im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Kleiner Listertaler</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607627201" rel="noopener" target="_blank" aria-label="Tasse Plattdeutsch im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Tasse Plattdeutsch</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607627111" rel="noopener" target="_blank" aria-label="Tasse Wandern im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Tasse Wandern</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607626693" rel="noopener" target="_blank" aria-label="Weihnachtstasse Wunschzettel im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Weihnachtstasse Wunschzettel</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607647404" rel="noopener" target="_blank" aria-label="Weihnachtstasse Hurra Weihnachten im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Weihnachtstasse Hurra Weihnachten</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607626569" rel="noopener" target="_blank" aria-label="Weihnachtstasse Schützenfest ist schöner im Etsy-Shop, 15,90 €, öffnet in neuem Tab"><span class="n">Weihnachtstasse Schützenfest ist schöner</span><span class="l"></span><span class="p">15,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607682691" rel="noopener" target="_blank" aria-label="Logo-Tasse weiß im Etsy-Shop, 10,90 €, öffnet in neuem Tab"><span class="n">Logo-Tasse weiß</span><span class="l"></span><span class="p">10,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607684613" rel="noopener" target="_blank" aria-label="Logo-Tasse olivgrün im Etsy-Shop, 10,90 €, öffnet in neuem Tab"><span class="n">Logo-Tasse olivgrün</span><span class="l"></span><span class="p">10,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607705058" rel="noopener" target="_blank" aria-label="Logo-Tasse groß im Etsy-Shop, 10,90 €, öffnet in neuem Tab"><span class="n">Logo-Tasse groß</span><span class="l"></span><span class="p">10,90 €</span></a></li>
-      </ul>
-    </div>
-    <div class="tafel">
-      <h3>Poster, Lieferung vor Weihnachten nicht mehr sicher</h3>
-      <ul>
-        <li><a href="https://www.etsy.com/de/listing/4607642500" rel="noopener" target="_blank" aria-label="Listertalsperre im Etsy-Shop, 24,90 €, öffnet in neuem Tab"><span class="n">Listertalsperre</span><span class="l"></span><span class="p">24,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607641640" rel="noopener" target="_blank" aria-label="Christdag, auf Plattdeutsch im Etsy-Shop, 24,90 €, öffnet in neuem Tab"><span class="n">Christdag, auf Plattdeutsch</span><span class="l"></span><span class="p">24,90 €</span></a></li>
-        <li><a href="https://www.etsy.com/de/listing/4607641576" rel="noopener" target="_blank" aria-label="Unser Baum kommt von hier im Etsy-Shop, 24,90 €, öffnet in neuem Tab"><span class="n">Unser Baum kommt von hier</span><span class="l"></span><span class="p">24,90 €</span></a></li>
-      </ul>
-    </div>
-    <div class="tafel">
-      <h3>Zum Ausdrucken, sofort als Download</h3>
-      <ul>
-        <li><a href="https://www.etsy.com/de/listing/4612761554" rel="noopener" target="_blank" aria-label="Wald-Bingo im Etsy-Shop, 4,90 €, öffnet in neuem Tab"><span class="n">Wald-Bingo<small>PDF</small></span><span class="l"></span><span class="p">4,90 €</span></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <p class="stand satz"><span>Preise wie bei Amazon und Etsy angezeigt am 27. November 2026. Es gilt der Preis beim Händler. Alle Kauf-Links öffnen Amazon oder Etsy in einem neuen Tab, dort wird bestellt und bezahlt.</span></p>
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="satz">
-    <section id="impressum" aria-labelledby="h-impressum">
-      <h2 id="h-impressum">Impressum</h2>
-      <p>Angaben nach § 5 DDG</p>
-      <p>Rohrmann Verlag<br>Inhaber Florian Rohrmann<br>Siepener Weg 36<br>58540 Meinerzhagen</p>
-      <p>E-Mail: <a href="mailto:rohrmannverlag@gmail.com">rohrmannverlag@gmail.com</a></p>
-      <p>Die Edition Lesetakt ist eine Marke des Rohrmann Verlags.</p>
-      <p>Kleinunternehmer nach § 19 UStG, daher wird keine Umsatzsteuer ausgewiesen.</p>
-      <form id="kontakt" action="mailto:rohrmannverlag@gmail.com" method="get" enctype="text/plain" aria-labelledby="h-kontakt">
-        <h3 id="h-kontakt">Nachricht schreiben</h3>
-        <label for="k-betreff">Betreff</label>
-        <input id="k-betreff" name="subject" type="text" autocomplete="off">
-        <label for="k-text">Nachricht</label>
-        <textarea id="k-text" name="body" rows="5"></textarea>
-        <button type="submit">E-Mail-Programm öffnen</button>
-        <small>Es öffnet sich Ihr E-Mail-Programm mit dem Text, abgeschickt wird erst dort.</small>
-      </form>
-    </section>
-    <section id="datenschutz" aria-labelledby="h-datenschutz">
-      <h2 id="h-datenschutz">Datenschutz</h2>
-      <p>Verantwortlich ist der im Impressum genannte Inhaber.</p>
-      <h3>Keine Cookies, kein Tracking</h3>
-      <p>Diese Seite setzt keine Cookies, nutzt keine Analyse- oder Werbedienste und lädt keine Schriften, Skripte oder Bilder von fremden Servern. Die Bilder liegen beim selben Hoster wie die Seite.</p>
-      <h3>Hosting und Server-Logfiles</h3>
-      <p>Die Seite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserangaben, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, erreichbaren Seite (Art. 6 Abs. 1 lit. f DSGVO).</p>
-      <p>Die Daten werden in die USA übermittelt. GitHub ist nach Angaben von Microsoft unter dem EU-US Data Privacy Framework zertifiziert, für das ein Angemessenheitsbeschluss der EU-Kommission besteht (Art. 45 DSGVO); daneben verwendet GitHub Standardvertragsklauseln (Art. 46 DSGVO). Wir selbst erhalten und speichern keine Logfiles. Wie lange GitHub sie aufbewahrt, legt GitHub fest: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">Datenschutzerklärung von GitHub</a>.</p>
-      <h3>Links zu Amazon und Etsy</h3>
-      <p>Die Kauf-Links sind einfache Links. Erst wenn Sie darauf tippen, öffnet sich die Seite von Amazon oder Etsy; ab dann gelten deren Datenschutzbestimmungen. Diese Seite gibt dabei keine Daten weiter und erhält keine Provision.</p>
-      <h3>E-Mail und Nachrichtenfeld</h3>
-      <p>Das Nachrichtenfeld im Impressum sendet nichts an diese Seite oder an GitHub: es öffnet nur Ihr eigenes E-Mail-Programm. Wenn Sie eine E-Mail schreiben, verarbeiten wir Ihre Adresse und Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b DSGVO bei Fragen zu Bestellungen und Büchern, sonst lit. f). Das Postfach wird bei Gmail geführt, Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; dabei können Daten an Google LLC in den USA übermittelt werden (EU-US Data Privacy Framework, Art. 45 DSGVO). Wir löschen E-Mails, wenn die Anfrage erledigt ist, außer gesetzliche Aufbewahrungspflichten verlangen eine längere Speicherung (zum Beispiel sechs Jahre für Geschäftsbriefe nach § 147 AO).</p>
-      <h3>Ihre Rechte</h3>
-      <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine E-Mail an die Adresse im Impressum genügt. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
-      <p>Sie müssen keine Daten bereitstellen, um diese Seite zu lesen. Es gibt keine automatisierte Entscheidungsfindung und kein Profiling.</p>
-    </section>
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://www.etsy.com/de/shop/RohrmannVerlag" target="_blank" rel="noopener">Etsy-Shop</a></nav>
+    <p>Rohrmann Verlag, Meinerzhagen. Bestellt und bezahlt wird bei Amazon und Etsy, dort gilt der angezeigte Preis.</p>
   </div>
 </footer>
 </body>
