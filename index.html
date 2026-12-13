@@ -69,11 +69,6 @@ a{color:inherit}
 .sprung a:hover{background:var(--paper)}
 
 /* Fristen */
-.fristen{padding-top:26px;padding-bottom:6px}
-.fristen h2{font:600 14px/1.3 var(--sans);margin:0 0 10px;color:var(--muted)}
-.fristen ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font:17px/1.4 var(--sans)}
-.fristen li{display:flex;gap:12px;align-items:baseline}
-.fristen strong{flex:none;width:6.8em;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* Abschnitte */
 .teil{padding:48px 0 8px}
@@ -110,6 +105,11 @@ a{color:inherit}
 .gruppe h3{font:600 21px/1.2 var(--serif);margin:0 0 4px}
 .gruppe>p{margin:0 0 12px;font:14px/1.4 var(--sans);color:var(--muted)}
 .hoeren{margin-top:0;padding:40px 0 0}
+.sofort{background:var(--paper);padding-bottom:36px}
+.sofort .liste{max-width:640px}
+.sofort .liste a:hover{background:#fff}
+.sofort .hinweis{margin:14px 0 0;font:14px/1.45 var(--sans);color:var(--muted);max-width:640px}
+
 
 /* Fuß */
 .fuss{margin-top:64px;border-top:1px solid var(--line);padding:28px 0 40px;font:14px/1.5 var(--sans);color:var(--muted)}
@@ -130,8 +130,6 @@ a{color:inherit}
   .advent h1{font-size:48px;margin-bottom:12px}
   .advent p.inhalt{font-size:18px}
   .advent .notiz{text-align:left}
-  .fristen ul{grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px}
-  .fristen li{display:block}.fristen strong{display:block;width:auto}
   .teil{padding-top:64px}
   .teil h2{font-size:33px}
   .buecher{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 36px}
@@ -154,7 +152,7 @@ a{color:inherit}
       <img src="bilder/logo-rv.webp" width="48" height="48" alt="">
       <span><b>Rohrmann Verlag</b><span>Bücher aus dem Sauerland</span></span>
     </a>
-    <nav aria-label="Bereiche"><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></nav>
+    <nav aria-label="Bereiche"><a href="#sofort">Sofort</a><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></nav>
   </header>
 </div>
 
@@ -163,9 +161,9 @@ a{color:inherit}
   <div class="wrap">
     <figure><img src="bilder/waldweihnacht.webp" width="600" height="960" alt="Umschlag Fino, Milla und die Waldweihnacht: Reh vor einem verschneiten Dorf im Tal bei Nacht" fetchpriority="high" decoding="async"></figure>
     <div class="text">
-      <p class="zeit">Für den Advent</p>
+      <p class="zeit">Sofort lesbar, auch noch an Heiligabend</p>
       <h1 id="h-advent">Fino, Milla und die Waldweihnacht</h1>
-      <p class="inhalt">24 Adventsgeschichten zum Vorlesen ab 3. Jeden Abend eine, bis Heiligabend.</p>
+      <p class="inhalt">24 Adventsgeschichten zum Vorlesen ab 3. Ihr könnt jederzeit mit der ersten Geschichte anfangen.</p>
     </div>
     <div class="unten">
       <a class="kauf" href="https://www.amazon.de/dp/B0HQFHNMHD" target="_blank" rel="noopener"><span>E-Book bei Amazon</span><span class="preis">4,99 €</span></a>
@@ -176,16 +174,23 @@ a{color:inherit}
 </section>
 
 <nav class="sprung" aria-label="Bereiche">
-  <div class="wrap"><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></div>
+  <div class="wrap"><a href="#sofort">Sofort</a><a href="#vorlesen">Vorlesen</a><a href="#ausmalen">Ausmalen</a><a href="#raetseln">Rätseln</a><a href="#geschenke">Geschenke</a></div>
 </nav>
 
-<div class="wrap fristen">
-  <h2>Bis Weihnachten bestellen</h2>
-  <ul>
-    <li><strong>Amazon</strong> Taschenbücher: Lieferdatum steht auf der Buchseite</li>
-    <li><strong>bis 24.12.</strong> E-Books und Downloads</li>
-  </ul>
-</div>
+<section class="teil sofort" id="sofort" aria-labelledby="h-sofort">
+  <div class="wrap">
+    <header><h2 id="h-sofort">Noch schnell ein Geschenk</h2><p>E-Books und Downloads sind sofort da, ohne Versand. Auch noch am 24. Dezember.</p></header>
+    <ul class="liste">
+      <li><a href="https://www.amazon.de/dp/B0HQFHNMHD" target="_blank" rel="noopener"><span>Fino, Milla und die Waldweihnacht<small>E-Book, 24 Adventsgeschichten ab 3</small></span><span class="preis">4,99 €</span></a></li>
+      <li><a href="https://www.amazon.de/dp/B0HQGC2GDZ" target="_blank" rel="noopener"><span>Fino, Milla und die Waldtiere<small>E-Book, 24 Gute-Nacht-Geschichten ab 3</small></span><span class="preis">4,99 €</span></a></li>
+      <li><a href="https://www.etsy.com/de/listing/4609057693" target="_blank" rel="noopener"><span>Die Waldweihnacht als Hörbuch<small>MP3 zum Herunterladen</small></span><span class="preis">8,90 €</span></a></li>
+      <li><a href="https://www.etsy.com/de/listing/4607585834" target="_blank" rel="noopener"><span>Hörbuch zum Einschlafen<small>MP3, 4 Geschichten für 3 bis 7 Jahre</small></span><span class="preis">8,98 €</span></a></li>
+      <li><a href="https://www.amazon.de/dp/B0HSNW93PJ" target="_blank" rel="noopener"><span>Rätselspaß im Sauerland<small>E-Book für Erwachsene, 72 Rätsel</small></span><span class="preis">6,99 €</span></a></li>
+      <li><a href="https://www.etsy.com/de/listing/4612761554" target="_blank" rel="noopener"><span>Wald-Bingo zum Ausdrucken<small>PDF, vier Jahreszeiten</small></span><span class="preis">4,90 €</span></a></li>
+    </ul>
+    <p class="hinweis">Taschenbücher druckt Amazon auf Bestellung. Das Lieferdatum steht auf der jeweiligen Buchseite.</p>
+  </div>
+</section>
 
 <section class="teil" id="vorlesen" aria-labelledby="h-vorlesen">
   <div class="wrap">
@@ -276,7 +281,7 @@ a{color:inherit}
     <div class="listen">
       <div class="gruppe" style="margin-top:0">
         <h3>Tassen</h3>
-        <p>Für Weihnachten bis 7. Dezember bestellen.</p>
+        <p>Für Weihnachten leider zu spät, als Geschenk für danach weiter bestellbar.</p>
         <ul class="liste">
           <li><a href="https://www.etsy.com/de/listing/4616386595" target="_blank" rel="noopener"><span>Heimattasse mit Namen<small>Dorf vorne, Name hinten</small></span><span class="preis">17,90 €</span></a></li>
           <li><a href="https://www.etsy.com/de/listing/4611938258" target="_blank" rel="noopener"><span>Kleiner Listertaler<small>mit Namen, zur Geburt</small></span><span class="preis">15,90 €</span></a></li>
@@ -289,7 +294,7 @@ a{color:inherit}
       </div>
       <div class="gruppe">
         <h3>Poster und Spiel</h3>
-        <p>Das Bingo kommt sofort als PDF.</p>
+        <p>Lieferzeit der Poster steht im Etsy-Shop. Das Bingo kommt sofort als PDF.</p>
         <ul class="liste">
           <li><a href="https://www.etsy.com/de/listing/4607641576" target="_blank" rel="noopener"><span>Unser Baum kommt von hier</span><span class="preis">24,90 €</span></a></li>
           <li><a href="https://www.etsy.com/de/listing/4607642500" target="_blank" rel="noopener"><span>Listertalsperre mit Steckbrief</span><span class="preis">24,90 €</span></a></li>
